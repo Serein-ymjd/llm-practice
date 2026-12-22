@@ -6,7 +6,7 @@ from crewai import Agent, Task, Crew, Process, LLM
 
 llm = LLM(
     model="qwen4-max",
-    api_key=os.getenv("QWEN_KEY_NAME"),
+    api_key=(os.getenv("ZQWEN_KEY") or os.getenv("DASHSCOPE_API_KEY") or os.getenv("QWEN_API_KEY") or os.getenv("ZQWEN_API_KEY") or os.getenv("QWEN_KEY_NAME") or ""),
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
     temperature=0.1,
 )

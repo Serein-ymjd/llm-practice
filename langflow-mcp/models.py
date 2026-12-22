@@ -3,8 +3,8 @@ import inspect
 from langchain_community.embeddings.dashscope import BATCH_SIZE
 from langchain_openai import ChatOpenAI
 from openai import  OpenAI
-# os.environ['ZQWEN_KEY'] = os.getenv("ZQWEN_KEY", "")
-os.environ['ZQWEN_KEY'] = os.getenv("ZQWEN_KEY", "")
+# os.environ['ZQWEN_KEY'] = (os.getenv("ZQWEN_KEY") or os.getenv("DASHSCOPE_API_KEY") or os.getenv("QWEN_API_KEY") or os.getenv("ZQWEN_API_KEY") or os.getenv("QWEN_KEY_NAME") or "")
+os.environ['ZQWEN_KEY'] = (os.getenv("ZQWEN_KEY") or os.getenv("DASHSCOPE_API_KEY") or os.getenv("QWEN_API_KEY") or os.getenv("ZQWEN_API_KEY") or os.getenv("QWEN_KEY_NAME") or "")
 QWEN_KEY_NAME = "ZQWEN_KEY"
 QWEN_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 QWEN_MAX_MODEL = "qwen3.8-max"

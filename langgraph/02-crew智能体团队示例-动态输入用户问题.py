@@ -19,7 +19,7 @@ class SearchTool(BaseTool):
 
     def _run(self, topic: str) -> str:
         # 自定义爬虫
-        client = OpenAI(api_key=os.getenv("QWEN_KEY_NAME"),
+        client = OpenAI(api_key=(os.getenv("ZQWEN_KEY") or os.getenv("DASHSCOPE_API_KEY") or os.getenv("QWEN_API_KEY") or os.getenv("ZQWEN_API_KEY") or os.getenv("QWEN_KEY_NAME") or ""),
                         base_url="https://dashscope.aliyuncs.com/compatible-mode/v1", max_retries=3)
         messages = [
             {"role": "system", "content": "你是搜索专家，可以帮助用户搜索最新的内容。"},
@@ -35,7 +35,7 @@ class SearchTool(BaseTool):
 # ===================== 1. 配置大模型 =====================
 llm = LLM(
     model="qwen4-max",
-    api_key=os.getenv("QWEN_KEY_NAME"),
+    api_key=(os.getenv("ZQWEN_KEY") or os.getenv("DASHSCOPE_API_KEY") or os.getenv("QWEN_API_KEY") or os.getenv("ZQWEN_API_KEY") or os.getenv("QWEN_KEY_NAME") or ""),
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
     temperature=0.1
 )
