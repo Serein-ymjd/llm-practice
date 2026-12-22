@@ -1,0 +1,34 @@
+# ===== 密钥与本地环境（绝不上传）=====
+.env
+.env.*
+!.env.example
+*.key
+.pem
+
+# ===== 明文密钥兜底：万一某个脚本里还写着 key，这个文件会拦住它 =====
+# （注意：.gitignore 不能阻止已被 git add 过的文件，见指南第 0 步）
+
+# ===== 数据产物（体积大 / 含个人信息 / 可再生成）=====
+*.pkl
+*.pickle
+faiss_data/
+chroma_db/
+chroma/
+qdrant_data/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ===== 平台与编辑器 =====
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# ===== 源文档（人事制度原件，含内部信息，用脱敏样例替代）=====
+*.docx
+*.pdf
